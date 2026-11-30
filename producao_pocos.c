@@ -4,7 +4,8 @@
  *
  * ISPTEC - Computacao Cientifica - Grupo 3
  *
- * Compilar:  gcc -std=c99 -Wall -Wextra -pedantic -o producao_pocos producao_pocos.c -lm
+ * Compilar:  gcc -std=c99 -Wall -Wextra -pedantic \
+ *             -o producao_pocos producao_pocos.c -lm
  * Executar:  ./producao_pocos
  *
  * Todas as producoes sao taxas diarias em barris por dia (bbl/d),
@@ -17,7 +18,7 @@
 
 #define MAX_POCOS 1000
 
-/* Descarta o resto da linha de entrada (evita ciclos infinitos com texto invalido). */
+/* Descarta o resto da linha de entrada (evita ciclos infinitos com texto). */
 static void limpar_linha(void) {
     int c;
     while ((c = getchar()) != '\n' && c != EOF) {
@@ -32,7 +33,7 @@ static int ler_numero_pocos(void) {
         printf("Numero de pocos (1 a %d): ", MAX_POCOS);
         int r = scanf("%d", &n);
         if (r == EOF) {
-            printf("\nErro: entrada terminada antes de receber o numero de pocos.\n");
+            printf("\nErro: entrada terminada antes do numero de pocos.\n");
             exit(1);
         }
         limpar_linha();
@@ -43,14 +44,14 @@ static int ler_numero_pocos(void) {
     }
 }
 
-/* Le a producao de um poco (bbl/d); aceita zero, rejeita valores negativos ou texto. */
+/* Le a producao de um poco (bbl/d); rejeita valores negativos ou texto. */
 static double ler_producao(int poco) {
     double p;
     for (;;) {
         printf("Producao do poco %d (bbl/d): ", poco);
         int r = scanf("%lf", &p);
         if (r == EOF) {
-            printf("\nErro: entrada terminada antes de receber todas as producoes.\n");
+            printf("\nErro: entrada terminada antes de todas as producoes.\n");
             exit(1);
         }
         limpar_linha();
@@ -82,7 +83,7 @@ int main(void) {
         producao[i] = ler_producao(i + 1);
     }
 
-    /* Uma unica passagem: soma, maximo e minimo (em caso de empate fica o primeiro poco). */
+    /* Uma passagem: soma, maximo e minimo (empate: fica o primeiro poco). */
     double soma = 0.0, maximo = producao[0], minimo = producao[0];
     int indice_max = 0, indice_min = 0;
     for (int i = 0; i < n; i++) {
@@ -92,7 +93,7 @@ int main(void) {
     }
     double media = soma / n;
 
-    /* Desvio padrao populacional (os n pocos constituem todo o conjunto analisado). */
+    /* Desvio padrao populacional (os n pocos sao todo o conjunto analisado). */
     double soma_quadrados = 0.0;
     for (int i = 0; i < n; i++) {
         double d = producao[i] - media;
@@ -115,7 +116,8 @@ int main(void) {
     printf("Desvio padrao:    %.2f bbl/d\n", desvio_padrao);
 
     printf("\n--- COMPARACAO DE CADA POCO COM A MEDIA ---\n");
-    printf("%-6s %12s %12s %10s %9s  %s\n", "Poco", "Producao", "Desvio", "Desvio %", "Quota %", "Situacao");
+    printf("%-6s %12s %12s %10s %9s  %s\n",
+           "Poco", "Producao", "Desvio", "Desvio %", "Quota %", "Situacao");
     for (int i = 0; i < n; i++) {
         double desvio = producao[i] - media;
         double desvio_pct = (media > 0.0) ? desvio / media * 100.0 : 0.0;
